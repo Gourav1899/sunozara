@@ -1,0 +1,86 @@
+[
+  {
+    "id": "48fdba52-35de-48f2-9e77-7662254551e8",
+    "mood": "lonely",
+    "text": "Mujhe lagta tha sirf main hi aisa hoon jo ratko rota hoon bina kisi wajah ke. Aaj pata chala bahut saare log aisa karte hain.",
+    "date": "2025-04-10",
+    "status": "approved",
+    "hearts": 124,
+    "has_audio": false,
+    "audio_url": null,
+    "ai_analysis": null,
+    "submitted_at": "2025-04-10T10:00:00"
+  },
+  {
+    "id": "322f3a44-c3b2-44ab-9f97-32b14c82ac68",
+    "mood": "family",
+    "text": "Ghar mein sab theek dikhta hai bahar se. Par andar — parents roz ladte hain, main kamre mein headphones lagake baitha rehta hoon.",
+    "date": "2025-04-09",
+    "status": "approved",
+    "hearts": 89,
+    "has_audio": false,
+    "audio_url": null,
+    "ai_analysis": null,
+    "submitted_at": "2025-04-09T14:00:00"
+  },
+  {
+    "id": "a136f0bb-26d2-4fe6-a450-bc782984eb7c",
+    "mood": "love",
+    "text": "Usne mujhe block kar diya bina kuch bole. 2 saal ki relationship. Main abhi bhi samajh nahi pa raha kya hua.",
+    "date": "2025-04-08",
+    "status": "approved",
+    "hearts": 201,
+    "has_audio": false,
+    "audio_url": null,
+    "ai_analysis": null,
+    "submitted_at": "2025-04-08T09:00:00"
+  },
+  {
+    "id": "d63c4751-db17-48a3-a9f7-dedfeb66552a",
+    "mood": "career",
+    "text": "Engineering ki padhai chhod dena chahta hoon. Par parents ne itne sapne dekhe hain. Raat ko neend nahi aati.",
+    "date": "2025-04-07",
+    "status": "approved",
+    "hearts": 312,
+    "has_audio": false,
+    "audio_url": null,
+    "ai_analysis": null,
+    "submitted_at": "2025-04-07T20:00:00"
+  },
+  {
+    "id": "3464fcb6-eabf-412e-b946-2b39287c900e",
+    "mood": "anxiety",
+    "text": "Exams ke time pe mujhe bahut anxiety hoti hai. Haath kaanpte hain. Kisi ko bataya nahi kyunki sab kehte weak kyun hai.",
+    "date": "2025-04-06",
+    "status": "approved",
+    "hearts": 156,
+    "has_audio": false,
+    "audio_url": null,
+    "ai_analysis": null,
+    "submitted_at": "2025-04-06T16:00:00"
+  },
+  {
+    "id": "9fc81eb2-c1c6-4f06-b82b-fe4ad41d9893",
+    "mood": "family",
+    "text": "Meri maa aur papa ke beech sab theek nahi hai. Main beech mein hun aur kuch nahi kar sakta.",
+    "date": "2025-04-12",
+    "status": "pending",
+    "hearts": 0,
+    "has_audio": false,
+    "audio_url": null,
+    "ai_analysis": null,
+    "submitted_at": "2025-04-12T08:00:00"
+  },
+  {
+    "id": "77fc6522-f878-428f-b0b9-c264e3534f31",
+    "mood": "lonely",
+    "text": "College mein 2 saal ho gaye. Ek bhi dost nahi bana. Sab groups mein hain. Main akela canteen mein baitha rehta hoon.",
+    "date": "2025-04-13",
+    "status": "pending",
+    "hearts": 0,
+    "has_audio": false,
+    "audio_url": null,
+    "ai_analysis": null,
+    "submitted_at": "2025-04-13T11:00:00"
+  }
+]

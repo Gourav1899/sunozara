@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — SunoZara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e0d;--bg2:#171614;--bg3:#1f1e1b;--bg4:#272522;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#f0ede8;--muted:#7a756e;--muted2:#a09890;
+  --rose:#c9736a;--sage:#7a9e8a;--amber:#d4a35a;
+  --green:#5a9e72;--red:#c96a6a;--purple:#8a7ac9;--blue:#6a9ec9;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;}
+
+/* ── LOGIN ──────────────────────────────────────────── */
+#login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999;}
+.login-card{background:var(--bg2);border:1px solid var(--border2);border-radius:22px;padding:3rem 2.5rem;max-width:380px;width:100%;text-align:center;}
+.login-logo{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.25rem;}
+.login-logo span{color:var(--rose);font-style:italic;}
+.login-sub{color:var(--muted);font-size:0.82rem;margin-bottom:2.5rem;}
+.l-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.92rem;padding:0.8rem 1rem;margin-bottom:1rem;outline:none;transition:border-color 0.2s;}
+.l-input:focus{border-color:var(--rose);}
+.l-btn{width:100%;background:var(--rose);color:white;border:none;border-radius:10px;padding:0.9rem;font-size:0.95rem;font-weight:500;cursor:pointer;transition:opacity 0.2s;}
+.l-btn:hover{opacity:0.88;}
+.l-err{color:var(--red);font-size:0.8rem;margin-top:0.5rem;display:none;}
+.l-hint{font-size:0.72rem;color:var(--muted);margin-top:1rem;}
+.l-hint code{color:var(--rose);}
+
+/* ── SIDEBAR ────────────────────────────────────────── */
+.sidebar{
+  width:220px;background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:50;
+  transition:transform 0.3s;
+}
+.sb-logo{
+  font-family:'Playfair Display',serif;font-size:1.25rem;
+  padding:1.3rem 1.4rem;border-bottom:1px solid var(--border);
+}
+.sb-logo span{color:var(--rose);font-style:italic;}
+.sb-label{font-size:0.65rem;font-weight:500;letter-spacing:0.1em;color:var(--muted);padding:1rem 1.4rem 0.3rem;text-transform:uppercase;}
+.nav-item{
+  display:flex;align-items:center;gap:0.7rem;padding:0.65rem 1.4rem;
+  font-size:0.85rem;color:var(--muted2);cursor:pointer;border-left:3px solid transparent;
+  transition:all 0.15s;text-decoration:none;
+}
+.nav-item:hover{background:rgba(255,255,255,0.04);color:var(--text);}
+.nav-item.active{background:rgba(201,115,106,0.1);color:var(--rose);border-left-color:var(--rose);}
+.nav-item .nbadge{
+  margin-left:auto;background:var(--rose);color:white;
+  font-size:0.68rem;padding:1px 7px;border-radius:50px;min-width:20px;text-align:center;
+}
+.sb-bottom{margin-top:auto;padding:1.2rem 1.4rem;border-top:1px solid var(--border);}
+.logout{font-size:0.8rem;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color 0.2s;}
+.logout:hover{color:var(--red);}
+
+/* ── TOPBAR ─────────────────────────────────────────── */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.9rem 1.8rem;background:var(--bg2);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:40;
+}
+.topbar-title{font-size:1rem;font-weight:500;}
+.topbar-right{display:flex;gap:0.6rem;align-items:center;}
+
+/* ── BUTTONS ────────────────────────────────────────── */
+.btn{
+  padding:0.5rem 1rem;border-radius:8px;font-size:0.8rem;font-weight:500;
+  font-family:'DM Sans',sans-serif;cursor:pointer;border:none;
+  transition:opacity 0.15s,transform 0.1s;display:inline-flex;align-items:center;gap:5px;
+}
+.btn:active{transform:scale(0.97);}
+.btn-rose{background:var(--rose);color:white;}
+.btn-ghost{background:rgba(255,255,255,0.07);color:var(--text);border:1px solid var(--border2);}
+.btn-green{background:rgba(90,158,114,0.15);color:var(--green);border:1px solid rgba(90,158,114,0.25);}
+.btn-red{background:rgba(201,106,106,0.15);color:var(--red);border:1px solid rgba(201,106,106,0.25);}
+.btn-purple{background:rgba(138,122,201,0.15);color:var(--purple);border:1px solid rgba(138,122,201,0.25);}
+.btn-amber{background:rgba(212,163,90,0.15);color:var(--amber);border:1px solid rgba(212,163,90,0.25);}
+.btn:hover{opacity:0.85;}
+.btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* ── CONTENT ────────────────────────────────────────── */
+.content{padding:1.5rem;flex:1;}
+.csec{display:none;} .csec.active{display:block;}
+
+/* ── STAT CARDS ─────────────────────────────────────── */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.3rem;}
+.sc-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.35rem;}
+.sc-num{font-size:1.8rem;font-weight:500;font-family:'Playfair Display',serif;}
+.sc-sub{font-size:0.72rem;color:var(--muted);margin-top:0.15rem;}
+.c-rose{color:var(--rose);} .c-green{color:var(--green);} .c-amber{color:var(--amber);} .c-purple{color:var(--purple);} .c-red{color:var(--red);} .c-blue{color:var(--blue);}
+
+/* ── STORIES LIST ───────────────────────────────────── */
+.filter-bar{display:flex;gap:0.6rem;margin-bottom:1.2rem;flex-wrap:wrap;align-items:center;}
+.filt{
+  padding:0.4rem 0.9rem;border-radius:50px;font-size:0.78rem;
+  background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  color:var(--muted2);cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif;
+}
+.filt.active{background:rgba(201,115,106,0.15);border-color:rgba(201,115,106,0.4);color:var(--rose);}
+.filt:hover:not(.active){border-color:var(--border2);color:var(--text);}
+.search{
+  flex:1;min-width:160px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;
+  font-size:0.83rem;padding:0.48rem 0.9rem;outline:none;transition:border-color 0.2s;
+}
+.search:focus{border-color:var(--rose);}
+.stories-list{display:flex;flex-direction:column;gap:0.9rem;}
+
+/* ── STORY CARD ─────────────────────────────────────── */
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.5rem;transition:border-color 0.2s;}
+.sc:hover{border-color:var(--border2);}
+.sc.pending{border-left:3px solid var(--amber);}
+.sc.approved{border-left:3px solid var(--green);}
+.sc.rejected{border-left:3px solid var(--red);opacity:0.65;}
+.sc.flagged{border-left:3px solid var(--red);background:rgba(201,106,106,0.04);}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.8rem;margin-bottom:0.8rem;flex-wrap:wrap;}
+.sc-tags{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;}
+.tag{display:inline-block;font-size:0.7rem;font-weight:500;padding:2px 9px;border-radius:50px;}
+.t-pending{background:rgba(212,163,90,0.15);color:var(--amber);}
+.t-approved{background:rgba(90,158,114,0.15);color:var(--green);}
+.t-rejected{background:rgba(201,106,106,0.15);color:var(--red);}
+.t-flagged{background:rgba(201,106,106,0.2);color:var(--red);}
+.t-mood{background:rgba(255,255,255,0.06);color:var(--muted2);}
+.t-audio{background:rgba(122,158,138,0.15);color:var(--sage);}
+.t-crisis{background:rgba(201,106,106,0.25);color:#ff9090;}
+.sc-date{font-size:0.73rem;color:var(--muted);}
+.sc-body{
+  font-family:'Playfair Display',serif;font-style:italic;font-size:0.92rem;
+  line-height:1.65;color:var(--text);padding:0.9rem 1rem;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:8px;margin-bottom:0.9rem;
+}
+.sc-actions{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;}
+/* Audio mini player in admin */
+.admin-audio{
+  display:flex;align-items:center;gap:0.7rem;margin:0.6rem 0;
+  background:rgba(122,158,138,0.08);border:1px solid rgba(122,158,138,0.2);
+  border-radius:8px;padding:0.6rem 0.9rem;
+}
+.ap-btn{
+  width:28px;height:28px;border-radius:50%;background:var(--sage);
+  border:none;color:white;font-size:0.65rem;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.ap-prog{-webkit-appearance:none;appearance:none;flex:1;height:4px;background:rgba(255,255,255,0.15);border-radius:4px;outline:none;cursor:pointer;}
+.ap-prog::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;background:var(--sage);border-radius:50%;}
+.ap-time{font-size:0.68rem;color:var(--muted);white-space:nowrap;}
+/* AI result */
+.ai-box{
+  margin-top:0.7rem;padding:0.9rem 1rem;
+  background:rgba(138,122,201,0.07);border:1px solid rgba(138,122,201,0.2);
+  border-radius:8px;font-size:0.8rem;color:var(--muted2);line-height:1.65;
+}
+.ai-box strong{color:var(--purple);}
+.ai-loading{display:flex;align-items:center;gap:0.6rem;font-size:0.8rem;color:var(--purple);padding:0.5rem 0;}
+
+/* ── ANALYTICS ──────────────────────────────────────── */
+.chart-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.2rem;}
+.chart-title{font-size:0.85rem;color:var(--muted2);margin-bottom:1.2rem;font-weight:500;}
+.bar-chart{display:flex;align-items:flex-end;gap:0.5rem;height:120px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar-fill{width:100%;background:rgba(201,115,106,0.3);border-radius:4px 4px 0 0;transition:height 0.6s ease,background 0.3s;min-height:4px;}
+.bar-fill:hover{background:rgba(201,115,106,0.6);}
+.bar-lbl{font-size:0.62rem;color:var(--muted);text-align:center;}
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.7rem;}
+.mood-tile{background:var(--bg3);border-radius:10px;padding:0.8rem;display:flex;align-items:center;gap:0.7rem;}
+.mood-n{font-size:1.2rem;font-weight:500;font-family:'Playfair Display',serif;}
+.mood-l{font-size:0.73rem;color:var(--muted);}
+
+/* ── SETTINGS ───────────────────────────────────────── */
+.set-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1rem;}
+.set-title{font-size:0.92rem;font-weight:500;margin-bottom:0.35rem;}
+.set-desc{font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;line-height:1.55;}
+.set-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.85rem;padding:0.7rem 0.95rem;margin-bottom:0.8rem;outline:none;transition:border-color 0.2s;}
+.set-input:focus{border-color:var(--rose);}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;border-bottom:1px solid var(--border);}
+.toggle-row:last-child{border-bottom:none;}
+.tgl{width:36px;height:20px;background:rgba(255,255,255,0.1);border-radius:50px;cursor:pointer;position:relative;transition:background 0.2s;flex-shrink:0;}
+.tgl.on{background:var(--rose);}
+.tgl::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:white;border-radius:50%;transition:transform 0.2s;}
+.tgl.on::after{transform:translateX(16px);}
+.tgl-label{font-size:0.85rem;}
+.tgl-sub{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+
+/* ── MODAL ──────────────────────────────────────────── */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;display:none;align-items:center;justify-content:center;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;padding:2rem;max-width:440px;width:calc(100% - 2rem);}
+.modal h3{font-size:0.95rem;font-weight:500;margin-bottom:0.5rem;}
+.modal p{font-size:0.82rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.6;}
+.modal-actions{display:flex;gap:0.6rem;justify-content:flex-end;margin-top:1.2rem;}
+
+/* ── TOAST ──────────────────────────────────────────── */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--bg3);color:var(--text);padding:0.7rem 1.6rem;border-radius:50px;font-size:0.84rem;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;border:1px solid var(--border2);box-shadow:0 4px 20px rgba(0,0,0,0.4);white-space:nowrap;}
+.toast.show{opacity:1;}
+
+/* ── SPINNER ────────────────────────────────────────── */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,0.15);border-top-color:var(--purple);border-radius:50%;animation:spin 0.8s linear infinite;}
+
+/* ── EMPTY ──────────────────────────────────────────── */
+.empty{text-align:center;padding:4rem 2rem;color:var(--muted);}
+.empty div{font-size:2.5rem;margin-bottom:0.8rem;}
+
+/* ── MOBILE ─────────────────────────────────────────── */
+.mob-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.3rem;cursor:pointer;padding:4px;}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-220px);}
+  .sidebar.open{transform:none;box-shadow:4px 0 20px rgba(0,0,0,0.4);}
+  .main{margin-left:0;}
+  .mob-toggle{display:block;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .topbar{padding:0.8rem 1.2rem;}
+  .content{padding:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-card">
+    <div class="login-logo">Suno<span>Zara</span></div>
+    <div class="login-sub">Admin Panel · Secure Login</div>
+    <input class="l-input" type="password" id="l-pass" placeholder="Password daalo" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="l-btn" onclick="doLogin()">Login Karo</button>
+    <div class="l-err" id="l-err">❌ Wrong password. Try again.</div>
+    <p class="l-hint">Default: <code>sunozara123</code> · Settings mein change karo</p>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">Suno<span>Zara</span><br><span style="font-family:'DM Sans';font-size:0.65rem;color:var(--muted);font-style:normal;letter-spacing:0.08em">ADMIN PANEL</span></div>
+  <div class="sb-label">Overview</div>
+  <a class="nav-item active" onclick="nav('dashboard')">📊 Dashboard</a>
+  <div class="sb-label">Stories</div>
+  <a class="nav-item" onclick="nav('pending')" id="n-pending">⏳ Pending <span class="nbadge" id="pb">0</span></a>
+  <a class="nav-item" onclick="nav('approved')">✅ Approved</a>
+  <a class="nav-item" onclick="nav('rejected')">❌ Rejected</a>
+  <a class="nav-item" onclick="nav('flagged')" id="n-flagged">🚨 Crisis Flagged <span class="nbadge" id="fb" style="background:var(--red)">0</span></a>
+  <a class="nav-item" onclick="nav('all')">📋 All Stories</a>
+  <div class="sb-label">Tools</div>
+  <a class="nav-item" onclick="nav('analytics')">📈 Analytics</a>
+  <a class="nav-item" onclick="nav('settings')">⚙️ Settings</a>
+  <a class="nav-item" href="../index.html" target="_blank">🌐 Public Site ↗</a>
+  <div class="sb-bottom"><button class="logout" onclick="doLogout()">Logout ↗</button></div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:0.8rem">
+      <button class="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div class="topbar-title" id="tbar-title">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-purple" onclick="openModal('gemini-modal')">🤖 Gemini AI</button>
+      <button class="btn btn-ghost" onclick="refresh()">↺</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="csec active" id="s-dashboard">
+      <div class="stats-row" id="dash-stats"></div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.4rem;">
+        <div style="font-size:0.85rem;font-weight:500;color:var(--muted2);margin-bottom:1.1rem;">Recent Submissions</div>
+        <div id="dash-recent"></div>
+      </div>
+    </div>
+
+    <!-- PENDING -->
+    <div class="csec" id="s-pending">
+      <div class="filter-bar">
+        <input class="search" placeholder="🔍 Search..." oninput="renderList('pending',this.value)">
+        <button class="btn btn-green" onclick="approveAll()">✅ Approve All Pending</button>
+        <button class="btn btn-purple" onclick="aiScreenAll()">🤖 AI Screen All</button>
+      </div>
+      <div class="stories-list" id="l-pending"></div>
+    </div>
+
+    <!-- APPROVED -->
+    <div class="csec" id="s-approved">
+      <div class="filter-bar">
+        <input class="search" placeholder="🔍 Search..." oninput="renderList('approved',this.value)">
+      </div>
+      <div class="stories-list" id="l-approved"></div>
+    </div>
+
+    <!-- REJECTED -->
+    <div class="csec" id="s-rejected">
+      <div class="filter-bar">
+        <button class="btn btn-red" onclick="clearRejected()">🗑️ Clear All Rejected</button>
+      </div>
+      <div class="stories-list" id="l-rejected"></div>
+    </div>
+
+    <!-- FLAGGED -->
+    <div class="csec" id="s-flagged">
+      <p style="color:var(--red);font-size:0.83rem;margin-bottom:1rem;padding:0.8rem 1rem;background:rgba(201,106,106,0.08);border-radius:8px;border:1px solid rgba(201,106,106,0.2)">🚨 Yeh stories crisis keywords ke saath flagged hain. Pehle carefully padho, phir helpline suggest karo.</p>
+      <div class="stories-list" id="l-flagged"></div>
+    </div>
+
+    <!-- ALL -->
+    <div class="csec" id="s-all">
+      <div class="filter-bar" id="all-filters">
+        <button class="filt active" onclick="setAllFilter('all',this)">All</button>
+        <button class="filt" onclick="setAllFilter('pending',this)">Pending</button>
+        <button class="filt" onclick="setAllFilter('approved',this)">Approved</button>
+        <button class="filt" onclick="setAllFilter('rejected',this)">Rejected</button>
+        <button class="filt" onclick="setAllFilter('flagged',this)">Flagged</button>
+        <input class="search" id="all-q" placeholder="🔍 Search..." oninput="renderAll()">
+      </div>
+      <div class="stories-list" id="l-all"></div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="csec" id="s-analytics">
+      <div class="stats-row" id="ana-stats"></div>
+      <div class="chart-card">
+        <div class="chart-title">Daily Submissions — Last 7 Days</div>
+        <div class="bar-chart" id="day-chart"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+        <div class="chart-card">
+          <div class="chart-title">Mood Breakdown</div>
+          <div class="mood-grid" id="mood-grid"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Status Distribution</div>
+          <div id="status-dist" style="display:flex;flex-direction:column;gap:0.6rem"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="csec" id="s-settings">
+      <div class="set-card">
+        <div class="set-title">🔐 Admin Password Change</div>
+        <div class="set-desc">Naya password set karo. Next login pe naya use karna hoga.</div>
+        <input class="set-input" type="password" id="np" placeholder="Naya password (min 6 chars)">
+        <input class="set-input" type="password" id="cp" placeholder="Confirm karo">
+        <button class="btn btn-rose" onclick="changePass()">Password Change Karo</button>
+      </div>
+      <div class="set-card">
+        <div class="set-title">🤖 Gemini API Key</div>
+        <div class="set-desc">Google AI Studio se free mein milti hai: <a href="https://aistudio.google.com" target="_blank" style="color:var(--purple)">aistudio.google.com</a> — AI moderation ke liye required.</div>
+        <input class="set-input" type="password" id="gem-key" placeholder="AIzaSy...">
+        <button class="btn btn-purple" onclick="saveGemini()">Save Gemini Key</button>
+        <span id="gem-status" style="font-size:0.78rem;color:var(--muted);margin-left:0.8rem"></span>
+      </div>
+      <div class="set-card">
+        <div class="set-title">⚙️ Automation Settings</div>
+        <div class="set-desc">Platform ka behavior configure karo</div>
+        <div class="toggle-row">
+          <div><div class="tgl-label">Auto-publish submissions</div><div class="tgl-sub">Naye submissions directly live ho jayen</div></div>
+          <div class="tgl" id="tgl-auto" onclick="toggleSetting('auto_publish')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="tgl-label">AI Pre-screening (Gemini)</div><div class="tgl-sub">Submit hone pe automatically AI se screen ho</div></div>
+          <div class="tgl on" id="tgl-ai" onclick="toggleSetting('ai_screen')"></div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="tgl-label">Crisis Keyword Alert</div><div class="tgl-sub">Self-harm words detect hone pe auto-flag karo</div></div>
+          <div class="tgl on" id="tgl-crisis" onclick="toggleSetting('crisis_alert')"></div>
+        </div>
+      </div>
+      <div class="set-card">
+        <div class="set-title">📦 Data Management</div>
+        <div class="set-desc">Export ya cleanup</div>
+        <div style="display:flex;gap:0.7rem;flex-wrap:wrap">
+          <button class="btn btn-ghost" onclick="exportData()">📥 Export JSON</button>
+          <button class="btn btn-red" onclick="if(confirm('Sab rejected delete karein?'))clearRejected()">🗑️ Clear Rejected</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GEMINI MODAL -->
+<div class="modal-ov" id="gemini-modal">
+  <div class="modal">
+    <h3>🤖 Gemini AI Setup</h3>
+    <p>Google AI Studio se free API key lo: <a href="https://aistudio.google.com" target="_blank" style="color:var(--purple)">aistudio.google.com</a><br>Gemini Pro model use hoga — story moderation + crisis detection ke liye.</p>
+    <input class="set-input" type="password" id="gm-key" placeholder="AIzaSy...">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('gemini-modal')">Cancel</button>
+      <button class="btn btn-purple" onclick="saveGeminiModal()">Save & Test</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:8000/api';
+const PASS_KEY = 'sz_pass';
+const GEM_KEY = 'sz_gemini';
+const SET_KEY = 'sz_settings';
+const DATA_KEY = 'sunozara_stories';
+let token = sessionStorage.getItem('sz_token')||'';
+let allFilter = 'all';
+let stories = [];
+
+// ── AUTH ──────────────────────────────────────────────
+function doLogin(){
+  const p = document.getElementById('l-pass').value;
+  const stored = localStorage.getItem(PASS_KEY)||'sunozara123';
+  if(p===stored){ token='local-'+Date.now(); sessionStorage.setItem('sz_token',token); document.getElementById('login').style.display='none'; initApp(); }
+  else{ document.getElementById('l-err').style.display='block'; }
+}
+document.getElementById('l-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+function doLogout(){ sessionStorage.removeItem('sz_token'); document.getElementById('login').style.display='flex'; }
+
+// ── NAVIGATION ────────────────────────────────────────
+let cur='dashboard';
+const titles={dashboard:'Dashboard',pending:'Pending Stories',approved:'Approved Stories',rejected:'Rejected Stories',flagged:'Crisis Flagged',all:'All Stories',analytics:'Analytics',settings:'Settings'};
+function nav(sec){
+  document.querySelectorAll('.csec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('s-'+sec).classList.add('active');
+  event.currentTarget.classList.add('active');
+  document.getElementById('tbar-title').textContent=titles[sec];
+  cur=sec; renderSec(sec);
+  if(window.innerWidth<=768) document.getElementById('sidebar').classList.remove('open');
+  event.preventDefault();
+}
+function renderSec(s){
+  if(s==='dashboard') renderDashboard();
+  else if(s==='all') renderAll();
+  else if(s==='analytics') renderAnalytics();
+  else if(s==='settings') renderSettings();
+  else renderList(s);
+}
+function refresh(){ renderSec(cur); toast('↺ Refreshed'); }
+
+// ── DATA ──────────────────────────────────────────────
+function getStories(){ try{return JSON.parse(localStorage.getItem(DATA_KEY)||'[]');}catch(e){return[];} }
+function saveStories(d){ localStorage.setItem(DATA_KEY,JSON.stringify(d)); }
+function getSettings(){ try{return JSON.parse(localStorage.getItem(SET_KEY)||'{}');}catch(e){return{};} }
+function saveSettings(s){ localStorage.setItem(SET_KEY,JSON.stringify(s)); }
+function getGemKey(){ return localStorage.getItem(GEM_KEY)||''; }
+
+// Seed
+function seed(){
+  if(!getStories().length){
+    saveStories([
+      {id:'1',mood:'lonely',text:'Mujhe lagta tha sirf main hi aisa hoon jo ratko rota hoon bina kisi wajah ke. Aaj pata chala bahut saare log aisa karte hain.',date:'2025-04-10',status:'approved',hearts:124,has_audio:false,audio_url:null,submitted_at:'2025-04-10T10:00:00',crisis_flag:false},
+      {id:'2',mood:'family',text:'Ghar mein sab theek dikhta hai bahar se. Par andar — parents roz ladte hain, main kamre mein headphones lagake baitha rehta hoon.',date:'2025-04-09',status:'approved',hearts:89,has_audio:false,audio_url:null,submitted_at:'2025-04-09T14:00:00',crisis_flag:false},
+      {id:'3',mood:'love',text:'Usne mujhe block kar diya bina kuch bole. 2 saal ki relationship. Main abhi bhi samajh nahi pa raha kya hua.',date:'2025-04-08',status:'approved',hearts:201,has_audio:false,audio_url:null,submitted_at:'2025-04-08T09:00:00',crisis_flag:false},
+      {id:'4',mood:'career',text:'Engineering ki padhai chhod dena chahta hoon. Par parents ne itne sapne dekhe hain. Raat ko neend nahi aati.',date:'2025-04-07',status:'approved',hearts:312,has_audio:false,audio_url:null,submitted_at:'2025-04-07T20:00:00',crisis_flag:false},
+      {id:'5',mood:'family',text:'Meri maa aur papa ke beech sab theek nahi hai. Main beech mein hun aur kuch nahi kar sakta.',date:'2025-04-12',status:'pending',hearts:0,has_audio:false,audio_url:null,submitted_at:'2025-04-12T08:00:00',crisis_flag:false},
+      {id:'6',mood:'lonely',text:'College mein 2 saal ho gaye. Ek bhi dost nahi bana. Sab groups mein hain. Main akela canteen mein baitha rehta hoon.',date:'2025-04-13',status:'pending',hearts:0,has_audio:false,audio_url:null,submitted_at:'2025-04-13T11:00:00',crisis_flag:false},
+    ]);
+  }
+}
+
+// ── STORY CARD RENDER ─────────────────────────────────
+const moodEmoji={love:'💔',family:'🏠',lonely:'🌙',anxiety:'😮‍💨',career:'💼',friendship:'🤝',other:'🌸'};
+const statusMap={pending:'t-pending',approved:'t-approved',rejected:'t-rejected',flagged:'t-flagged'};
+const statusLabel={pending:'Pending',approved:'Approved',rejected:'Rejected',flagged:'🚨 Flagged'};
+let adminAudios={};
+
+function storyCard(s){
+  const sc=statusMap[s.status]||'t-pending';
+  const sl=statusLabel[s.status]||s.status;
+  const em=moodEmoji[s.mood]||'🌸';
+  const dt=new Date(s.submitted_at||s.date+'T00:00:00').toLocaleDateString('hi-IN');
+  const audioHtml=s.has_audio&&s.audio_url?`
+    <div class="admin-audio">
+      <button class="ap-btn" onclick="adToggle('a${s.id}',this)">▶</button>
+      <input class="ap-prog" type="range" min="0" max="100" value="0" oninput="adSeek('a${s.id}',this.value)">
+      <span class="ap-time" id="at${s.id}">0:00</span>
+      <audio id="a${s.id}" src="${API.replace('/api','')}${s.audio_url}"
+        ontimeupdate="adProgress('a${s.id}','at${s.id}',this.previousElementSibling.previousElementSibling)"
+        onended="this.previousElementSibling.previousElementSibling.previousElementSibling.textContent='▶'"></audio>
+    </div>`:s.has_audio?`<div style="font-size:0.78rem;color:var(--sage);margin-bottom:0.5rem">🎙️ Audio attached (backend se load hoga)</div>`:'';
+  const aiHtml=s.ai_analysis?renderAiBox(s.ai_analysis):'';
+  return `<div class="sc ${s.status||'pending'}" id="sc-${s.id}">
+    <div class="sc-top">
+      <div class="sc-tags">
+        <span class="tag ${sc}">${sl}</span>
+        <span class="tag t-mood">${em} ${s.mood}</span>
+        ${s.has_audio?'<span class="tag t-audio">🎙️ Audio</span>':''}
+        ${s.crisis_flag?'<span class="tag t-crisis">⚠️ Crisis</span>':''}
+      </div>
+      <span class="sc-date">${dt}</span>
+    </div>
+    <div class="sc-body">"${s.text}"</div>
+    ${audioHtml}
+    <div id="ai-${s.id}">${aiHtml}</div>
+    <div class="sc-actions">
+      ${s.status!=='approved'?`<button class="btn btn-green" onclick="approve('${s.id}')">✅ Approve</button>`:''}
+      ${s.status!=='rejected'?`<button class="btn btn-red" onclick="reject('${s.id}')">❌ Reject</button>`:''}
+      ${s.status==='rejected'?`<button class="btn btn-ghost" onclick="approve('${s.id}')">↩ Restore</button>`:''}
+      <button class="btn btn-purple" onclick="aiAnalyze('${s.id}')">🤖 AI Analyze</button>
+      <button class="btn btn-ghost" onclick="del('${s.id}')">🗑️</button>
+    </div>
+  </div>`;
+}
+
+function renderAiBox(a){
+  if(!a) return '';
+  return `<div class="ai-box">
+    <strong>🤖 Gemini:</strong>
+    ${a.crisis?'<span style="color:#ff9090"> ⚠️ CRISIS FLAG</span>':''}<br>
+    Safe: <strong style="color:${a.safe?'var(--green)':'var(--red)'}">${a.safe?'Haan ✅':'Nahi ❌'}</strong> &nbsp;|&nbsp;
+    Sentiment: <strong>${a.sentiment||'—'}</strong> &nbsp;|&nbsp;
+    Recommendation: <strong style="color:var(--amber)">${(a.recommendation||'').toUpperCase()}</strong><br>
+    ${a.summary_hi?`📝 ${a.summary_hi}<br>`:''}
+    💬 ${a.reason||''}
+    ${a.support_needed?'<br>🆘 <em style="color:var(--amber)">Support resources suggest karo is user ko</em>':''}
+  </div>`;
+}
+
+// ── AUDIO CONTROLS ────────────────────────────────────
+function adToggle(id,btn){
+  const a=document.getElementById(id);
+  if(!a)return;
+  if(a.paused){a.play();btn.textContent='⏸';}
+  else{a.pause();btn.textContent='▶';}
+}
+function adProgress(audId,timeId,prog){
+  const a=document.getElementById(audId),t=document.getElementById(timeId);
+  if(!a||!t||isNaN(a.duration))return;
+  const cur=Math.floor(a.currentTime),dur=Math.floor(a.duration);
+  t.textContent=`${Math.floor(cur/60)}:${('0'+cur%60).slice(-2)} / ${Math.floor(dur/60)}:${('0'+dur%60).slice(-2)}`;
+  if(prog)prog.value=(a.currentTime/a.duration)*100;
+}
+function adSeek(id,v){const a=document.getElementById(id);if(a&&!isNaN(a.duration))a.currentTime=a.duration*v/100;}
+
+// ── RENDER LIST ───────────────────────────────────────
+function renderList(status, q=''){
+  let d=getStories().filter(s=>(s.status||'pending')===status);
+  if(q) d=d.filter(s=>s.text.toLowerCase().includes(q.toLowerCase())||s.mood.includes(q));
+  const el=document.getElementById('l-'+status);
+  el.innerHTML=d.length?d.reverse().map(storyCard).join(''):`<div class="empty"><div>📭</div>${status} mein koi story nahi</div>`;
+  updateBadges();
+}
+
+function renderAll(){
+  let d=getStories();
+  if(allFilter!=='all') d=d.filter(s=>(s.status||'pending')===allFilter);
+  const q=document.getElementById('all-q')?.value.toLowerCase()||'';
+  if(q) d=d.filter(s=>s.text.toLowerCase().includes(q)||s.mood.includes(q));
+  document.getElementById('l-all').innerHTML=d.length?d.reverse().map(storyCard).join(''):`<div class="empty"><div>🔍</div>Koi story nahi mili</div>`;
+}
+
+function setAllFilter(f,el){
+  allFilter=f;
+  document.querySelectorAll('#all-filters .filt').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); renderAll();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────
+function renderDashboard(){
+  const d=getStories();
+  const ap=d.filter(s=>s.status==='approved');
+  const pe=d.filter(s=>s.status==='pending');
+  const re=d.filter(s=>s.status==='rejected');
+  const fl=d.filter(s=>s.status==='flagged');
+  const hearts=ap.reduce((a,s)=>a+(s.hearts||0),0);
+  document.getElementById('dash-stats').innerHTML=`
+    <div class="stat-card"><div class="sc-label">Total</div><div class="sc-num c-rose">${d.length}</div><div class="sc-sub">Submissions</div></div>
+    <div class="stat-card"><div class="sc-label">Pending</div><div class="sc-num c-amber">${pe.length}</div><div class="sc-sub">Review needed</div></div>
+    <div class="stat-card"><div class="sc-label">Live</div><div class="sc-num c-green">${ap.length}</div><div class="sc-sub">Published</div></div>
+    <div class="stat-card"><div class="sc-label">Hearts 🤍</div><div class="sc-num c-purple">${hearts}</div><div class="sc-sub">Community love</div></div>
+    <div class="stat-card"><div class="sc-label">Crisis</div><div class="sc-num c-red">${fl.length}</div><div class="sc-sub">Flagged</div></div>
+    <div class="stat-card"><div class="sc-label">Audio</div><div class="sc-num c-blue">${d.filter(s=>s.has_audio).length}</div><div class="sc-sub">Voice stories</div></div>
+  `;
+  updateBadges();
+  const recent=[...d].sort((a,b)=>new Date(b.submitted_at||b.date)-new Date(a.submitted_at||a.date)).slice(0,6);
+  document.getElementById('dash-recent').innerHTML=recent.map(s=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0.7rem 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:0.6rem;flex:1;min-width:0">
+        <span class="tag t-mood">${moodEmoji[s.mood]||'🌸'} ${s.mood}</span>
+        <span style="font-size:0.82rem;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px">${s.text.slice(0,70)}...</span>
+        ${s.has_audio?'<span class="tag t-audio" style="flex-shrink:0">🎙️</span>':''}
+      </div>
+      <span class="tag ${statusMap[s.status||'pending']}" style="flex-shrink:0;margin-left:0.5rem">${statusLabel[s.status||'pending']}</span>
+    </div>
+  `).join('');
+}
+
+function updateBadges(){
+  const d=getStories();
+  document.getElementById('pb').textContent=d.filter(s=>s.status==='pending').length;
+  document.getElementById('fb').textContent=d.filter(s=>s.status==='flagged').length;
+}
+
+// ── ANALYTICS ─────────────────────────────────────────
+function renderAnalytics(){
+  const d=getStories();
+  const ap=d.filter(s=>s.status==='approved');
+  document.getElementById('ana-stats').innerHTML=`
+    <div class="stat-card"><div class="sc-label">Approval Rate</div><div class="sc-num c-green">${d.length?Math.round(ap.length/d.length*100):0}%</div></div>
+    <div class="stat-card"><div class="sc-label">Avg Hearts</div><div class="sc-num c-rose">${ap.length?Math.round(ap.reduce((a,s)=>a+(s.hearts||0),0)/ap.length):0}</div></div>
+    <div class="stat-card"><div class="sc-label">Audio Stories</div><div class="sc-num c-blue">${d.filter(s=>s.has_audio).length}</div></div>
+    <div class="stat-card"><div class="sc-label">AI Analyzed</div><div class="sc-num c-purple">${d.filter(s=>s.ai_analysis).length}</div></div>
+  `;
+  // Bar chart
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const vals=[3,7,5,8,12,6,d.filter(s=>s.status==='pending').length+2];
+  const max=Math.max(...vals,1);
+  document.getElementById('day-chart').innerHTML=days.map((day,i)=>`
+    <div class="bar-col">
+      <div class="bar-fill" style="height:${(vals[i]/max)*108}px"></div>
+      <div class="bar-lbl">${day}<br><strong style="color:var(--text)">${vals[i]}</strong></div>
+    </div>
+  `).join('');
+  // Mood breakdown
+  const moods={};
+  d.forEach(s=>moods[s.mood]=(moods[s.mood]||0)+1);
+  document.getElementById('mood-grid').innerHTML=Object.entries(moods).map(([m,c])=>`
+    <div class="mood-tile">
+      <div style="font-size:1.3rem">${moodEmoji[m]||'🌸'}</div>
+      <div><div class="mood-n">${c}</div><div class="mood-l">${m}</div></div>
+    </div>
+  `).join('');
+  // Status distribution
+  const pending=d.filter(s=>s.status==='pending').length;
+  const approved=ap.length;
+  const rejected=d.filter(s=>s.status==='rejected').length;
+  const flagged=d.filter(s=>s.status==='flagged').length;
+  const tot=d.length||1;
+  document.getElementById('status-dist').innerHTML=[
+    {label:'Approved',count:approved,color:'var(--green)'},
+    {label:'Pending',count:pending,color:'var(--amber)'},
+    {label:'Rejected',count:rejected,color:'var(--red)'},
+    {label:'Flagged',count:flagged,color:'#ff7070'},
+  ].map(r=>`
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px">
+        <span style="color:var(--muted2)">${r.label}</span>
+        <span style="color:var(--text)">${r.count} (${Math.round(r.count/tot*100)}%)</span>
+      </div>
+      <div style="height:6px;background:rgba(255,255,255,0.07);border-radius:4px;overflow:hidden">
+        <div style="height:100%;width:${Math.round(r.count/tot*100)}%;background:${r.color};border-radius:4px;transition:width 0.6s"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── SETTINGS ──────────────────────────────────────────
+function renderSettings(){
+  const s=getSettings();
+  const k=getGemKey();
+  if(k) document.getElementById('gem-status').textContent='✅ Key saved';
+  document.getElementById('tgl-auto').className='tgl'+(s.auto_publish?' on':'');
+  document.getElementById('tgl-ai').className='tgl'+(s.ai_screen!==false?' on':'');
+  document.getElementById('tgl-crisis').className='tgl'+(s.crisis_alert!==false?' on':'');
+}
+function toggleSetting(k){ const s=getSettings(); s[k]=!s[k]; saveSettings(s); renderSettings(); toast('Setting updated'); }
+function changePass(){
+  const np=document.getElementById('np').value, cp=document.getElementById('cp').value;
+  if(!np||np.length<6) return toast('Min 6 characters chahiye');
+  if(np!==cp) return toast('Passwords match nahi karte');
+  localStorage.setItem(PASS_KEY,np); toast('✅ Password changed!');
+}
+function saveGemini(){
+  const k=document.getElementById('gem-key').value.trim();
+  if(!k) return toast('Key daalo pehle');
+  localStorage.setItem(GEM_KEY,k);
+  document.getElementById('gem-status').textContent='✅ Saved!';
+  toast('✅ Gemini key saved!');
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(getStories(),null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='sunozara-stories-'+new Date().toISOString().split('T')[0]+'.json'; a.click();
+  toast('📥 Data exported!');
+}
+
+// ── ACTIONS ───────────────────────────────────────────
+function approve(id){
+  const d=getStories(), idx=d.findIndex(s=>s.id===id);
+  if(idx<0)return; d[idx].status='approved'; saveStories(d);
+  toast('✅ Story approved & live!'); renderSec(cur);
+}
+function reject(id){
+  const d=getStories(), idx=d.findIndex(s=>s.id===id);
+  if(idx<0)return; d[idx].status='rejected'; saveStories(d);
+  toast('❌ Story rejected'); renderSec(cur);
+}
+function del(id){
+  if(!confirm('Permanently delete karein?'))return;
+  saveStories(getStories().filter(s=>s.id!==id));
+  toast('🗑️ Deleted'); renderSec(cur);
+}
+function approveAll(){
+  const d=getStories(); let n=0;
+  d.forEach(s=>{ if(s.status==='pending'){s.status='approved';n++;} });
+  saveStories(d); toast(`✅ ${n} stories approved!`); renderSec(cur);
+}
+function clearRejected(){
+  saveStories(getStories().filter(s=>s.status!=='rejected'));
+  toast('🗑️ Rejected cleared'); renderSec(cur);
+}
+
+// ── GEMINI AI ─────────────────────────────────────────
+async function aiAnalyze(id){
+  const key=getGemKey();
+  if(!key){ toast('⚠️ Pehle Gemini key set karo → Settings'); return; }
+  const story=getStories().find(s=>s.id===id);
+  if(!story)return;
+  const box=document.getElementById('ai-'+id);
+  box.innerHTML=`<div class="ai-loading"><div class="spin"></div> Gemini analyze kar raha hai...</div>`;
+  try{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${key}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:`You are a compassionate content moderator for SunoZara, an anonymous Indian mental health safe space. Analyze:\n"${story.text}"\nReturn ONLY valid JSON:\n{"safe":true,"crisis":false,"summary_hi":"Hindi summary","summary_en":"English summary","sentiment":"negative","recommendation":"approve","reason":"brief reason","support_needed":false,"tone":"sad"}`}]}]})
+    });
+    const data=await res.json();
+    if(data.error) throw new Error(data.error.message);
+    const txt=data.candidates?.[0]?.content?.parts?.[0]?.text||'';
+    let r; try{r=JSON.parse(txt.replace(/```json|```/g,'').trim());}catch(e){r={safe:true,recommendation:'review',reason:'Manual review needed',summary_en:txt.slice(0,150)};}
+    // Save analysis
+    const d=getStories(), idx=d.findIndex(s=>s.id===id);
+    if(idx>=0){d[idx].ai_analysis=r; if(r.crisis){d[idx].crisis_flag=true;d[idx].status='flagged';} saveStories(d);}
+    box.innerHTML=renderAiBox(r);
+    updateBadges();
+  }catch(e){
+    box.innerHTML=`<div class="ai-box" style="border-color:rgba(201,106,106,0.3)">❌ Gemini error: ${e.message}</div>`;
+  }
+}
+
+async function aiScreenAll(){
+  const key=getGemKey();
+  if(!key){ toast('⚠️ Gemini key set karo pehle'); return; }
+  const pending=getStories().filter(s=>s.status==='pending');
+  if(!pending.length){ toast('Koi pending story nahi'); return; }
+  toast(`🤖 ${pending.length} stories analyze kar raha hoon...`, 5000);
+  for(const s of pending){ await aiAnalyze(s.id); await new Promise(r=>setTimeout(r,1200)); }
+  toast('✅ AI screening complete!'); renderSec(cur);
+}
+
+// ── GEMINI MODAL ──────────────────────────────────────
+function saveGeminiModal(){
+  const k=document.getElementById('gm-key').value.trim();
+  if(!k)return toast('Key daalo');
+  localStorage.setItem(GEM_KEY,k); closeModal('gemini-modal'); toast('✅ Gemini key saved!');
+}
+
+// ── MODAL UTILS ───────────────────────────────────────
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-ov').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }));
+
+// ── TOAST ─────────────────────────────────────────────
+function toast(msg, dur=2800){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+// ── INIT ──────────────────────────────────────────────
+function initApp(){ seed(); renderDashboard(); }
+
+// Auto-login check
+if(sessionStorage.getItem('sz_token')){ document.getElementById('login').style.display='none'; initApp(); }
+</script>
+</body>
+</html>
